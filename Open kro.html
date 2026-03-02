@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation Ladli 🎂🔥</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:monospace;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Background photo */
+#bgPhoto{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url('priya.jpg') center/cover no-repeat;
+  opacity:0;
+  transition:2s;
+  z-index:1;
+}
+
+/* Countdown */
+#countdown{
+  font-size:90px;
+  margin-top:20%;
+  animation:pulse 1s infinite;
+  z-index:999;
+  position:relative;
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+/* Container front */
+#container{
+  display:none;
+  margin-top:15%;
+  position:relative;
+  z-index:999;
+}
+input{
+  padding:12px;
+  font-size:18px;
+  z-index:999;
+}
+button{
+  padding:12px 25px;
+  font-size:18px;
+  cursor:pointer;
+  background:#00ffcc;
+  border:none;
+  z-index:999;
+}
+
+/* Message */
+#message{
+  display:none;
+  font-size:28px;
+  white-space:pre-line;
+  position:relative;
+  z-index:999;
+}
+
+/* Glow name */
+.glow{
+  font-size:50px;
+  color:#ff4da6;
+  animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff4da6;}
+  to{text-shadow:0 0 60px #ff99cc;}
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:12px;
+  height:12px;
+  animation:fall 5s linear infinite;
+  z-index:1;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+<body>
+
+<div id="bgPhoto"></div>
+<div id="countdown">5</div>
+
+<div id="container">
+  <h2>Enter Secret Code to Unlock Surprise 🎁</h2>
+  <input type="password" id="code" placeholder="Hint: lad..." />
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="message"></div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let countdown = 5;
+const countdownEl = document.getElementById('countdown');
+const container = document.getElementById('container');
+
+const timer = setInterval(()=>{
+  countdown--;
+  if(countdown>0){
+    countdownEl.textContent = countdown;
+  } else {
+    clearInterval(timer);
+    countdownEl.textContent = "💥";
+    setTimeout(()=>{
+      countdownEl.style.display='none';
+      container.style.display='block';
+      document.getElementById('code').focus(); // input auto-focus
+    },800);
+  }
+},1000);
+
+function unlock(){
+  const code = document.getElementById('code').value.trim().toLowerCase();
+  if(code==='ladli'){
+    container.style.display='none';
+    document.getElementById('music').play();
+    document.getElementById('bgPhoto').style.opacity='0.3';
+    showMessage();
+    createConfetti();
+    speakWish();
+  } else {
+    alert("Wrong Code ❌\nHint: lad... 😏");
+    document.getElementById('code').focus();
+  }
+}
+
+function showMessage(){
+  const msg = `SYSTEM UNLOCKED 💙
+Loading Best Friend Mode...
+Collecting Crazy Memories 🤪
+
+HAPPY BIRTHDAY 🎉
+
+<div class="glow">PRIYA 🎂✨</div>
+
+Tu sirf best friend nahi...
+Tu meri permanent wali Ladli hai 💙
+Stay crazy. Stay same. Stay forever 🔥`;
+  const messageDiv = document.getElementById('message');
+  messageDiv.innerHTML = msg;
+  messageDiv.style.display='block';
+}
+
+function createConfetti(){
+  for(let i=0;i<200;i++){
+    let c = document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(c);
+  }
+}
+
+function speakWish(){
+  const speech = new SpeechSynthesisUtterance("Happy Birthday Priya! You are my forever best friend.");
+  speech.pitch = 1;
+  speech.rate = 1;
+  speech.volume = 1;
+  window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
